@@ -1,0 +1,13 @@
+{
+  "name": "GOPS AI — Game of Pure Strategy",
+  "short_name": "GOPS AI",
+  "description": "Game of Pure Strategy in the browser against a built-in AI or your own OpenAI-compatible model.",
+  "start_url": "index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5eddf",
+  "theme_color": "#f5eddf",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
