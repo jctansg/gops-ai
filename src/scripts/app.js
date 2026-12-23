@@ -11,7 +11,7 @@
  *
  * @module app
  */
-import { t, applyStaticI18n } from './i18n.js';
+import { t } from '../lib/i18n.js';
 
 
 (function () {
@@ -845,9 +845,9 @@ import { t, applyStaticI18n } from './i18n.js';
 
   /** Mark the active page in the language menu. @returns {void} */
   function markLang() {
-    const cur = location.pathname.split('/').pop() || 'index.html';
+    const curLang = document.documentElement.dataset.lang || 'en';
     $$('#langMenu li').forEach(function (li) {
-      li.setAttribute('aria-selected', li.dataset.value === cur ? 'true' : 'false');
+      li.setAttribute('aria-selected', li.dataset.lang === curLang ? 'true' : 'false');
     });
   }
 
@@ -1017,8 +1017,6 @@ import { t, applyStaticI18n } from './i18n.js';
     get cfg() { return CFG; }
   };
 
-  /* Translate static markup before any dynamic render. */
-  applyStaticI18n();
   loadCfg();
   syncAiLabels();
   showStart();

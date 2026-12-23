@@ -6,7 +6,7 @@
  * alone: they carry the player's own key and go straight to the configured
  * endpoint. POST requests are never cached for the same reason.
  */
-const CACHE = 'gops-ai-v1';
+const CACHE = 'gops-ai-v2';
 
 /** CDN hosts whose files are versioned and safe to cache aggressively. */
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];

@@ -8,7 +8,7 @@ wins.
 
 **Live:** https://jctansg.github.io/gops-ai/
 
-No build step, no framework, no backend. The folder is deployed as-is.
+Built with Astro as a static site. No backend.
 
 ---
 
@@ -34,39 +34,53 @@ No build step, no framework, no backend. The folder is deployed as-is.
 
 ---
 
-## Files
+## Requirements
+- Node.js `>=22.23.4`
+- npm
 
-```
-gops-ai/
-├── index.html            English page
-├── zh.html … vn.html     the other eleven languages
-├── app.js                rules, engine, model bridge, rendering, page wiring
-├── i18n.js               LANGS, META and the twelve string dictionaries
-├── style.css             all styling, including RTL overrides
-├── icon.svg              manifest icon
-├── manifest.webmanifest  install metadata
-├── sw.js                 offline app-shell cache
-└── og-image.png          social preview
-```
+## Commands
+Run these from the project root:
 
-Every page is a standalone static file. Its `<head>` copy and language metadata
-are written into the file; visible strings come from `i18n.js` at runtime. `app.js`
-is structured in the order a round takes through the code — helpers, model
-settings, prompt/parsing, built-in engine, state, rendering, flow, settings sheet,
-page chrome, then wiring. JSDoc blocks and inline comments explain the
-non-obvious logic (especially the settling flag in `render()` and the pre-bid
-hand sent to the model).
-
----
-
-## Run locally
-
-ES modules do not load over `file://`, so serve the directory:
-
-```bash
-python3 -m http.server 8000
-# then open http://localhost:8000/gops-ai/
+```sh
+npm install
+npm run dev       # local dev server at localhost:4321/gops-ai/
+npm run build     # production build into dist/
+npm run preview   # preview dist/ locally
+npm run astro ... # run Astro CLI commands
 ```
 
-The contact form posts to a fixed endpoint that only accepts requests from the
-GitHub Pages origin; local previews show its error state by design.
+The deployable site is the `dist/` directory. It is deployed at `https://jctansg.github.io/gops-ai/`, so `astro.config.mjs` sets `site` and `base`.
+
+## Languages
+English lives at `/`; the other 11 languages get their own routes (`/zh/`, `/hi/`, `/es/`, `/fr/`, `/id/`, `/pt/`, `/ru/`, `/ar/`, `/ja/`, `/ko/`, `/vi/`). `vn` is the internal code; it maps to the ISO `vi` prefix. Pick a language in the topbar to switch. Arabic renders right-to-left.
+
+## Project structure
+```text
+src/
+├── pageComponents/   Page body (Gops.astro)
+├── layouts/          Base HTML document and head metadata
+├── lib/              i18n dictionaries + META copy, locale helpers, SEO, sitemap
+├── pages/            Routes (/ and /[locale]/), 404 and sitemap.xml endpoint
+├── scripts/          Vanilla client entrypoint (app.js)
+└── styles/           Global CSS
+public/
+├── icon.svg
+├── og-image.png
+├── manifest.webmanifest
+└── sw.js             Service worker (PWA offline cache)
+```
+
+## Updating content
+- Site identity and canonical URL: `SITE` in `src/content.js`
+- Languages and URL prefixes: `src/lib/locales.js`
+- Translations: `STR` in `src/lib/i18n.js`; head copy: `META` in the same file
+- Page copy and markup: `src/pageComponents/Gops.astro`
+- Game logic, engine and prompts: `src/scripts/app.js`
+
+## Deployment
+1. Run `npm run build`.
+2. Upload the contents of `dist/` to the static host.
+3. Confirm `SITE.url` in `src/content.js` and `base` in `astro.config.mjs` match the final public URL.
+
+## License
+MIT

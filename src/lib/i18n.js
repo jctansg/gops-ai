@@ -663,10 +663,9 @@ const STR = {
 
 /** Resolve the active dictionary key from the page filename, then <html lang>. */
 export const LANG = (function resolveLang() {
-  if (typeof document === 'undefined' || typeof location === 'undefined') return 'en';
-  const file = location.pathname.split('/').pop() || 'index.html';
-  const byFile = LANGS.filter(function (l) { return l.file === file; })[0];
-  if (byFile) return byFile.code;
+  if (typeof document === 'undefined') return 'en';
+  const code = document.documentElement.dataset.lang;
+  if (code) return String(code).toLowerCase();
   const tag = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
   const byTag = LANGS.filter(function (l) { return l.lang === tag; })[0];
   return byTag ? byTag.code : 'en';
@@ -681,6 +680,21 @@ const dict = STR[LANG] || STR.en;
  * @param {Object<string,string|number>} [vars]
  * @returns {string}
  */
+/**
+ * Translate a key for an explicit language, interpolating `{name}` placeholders.
+ * @param {string} lang - dictionary key (e.g. 'zh', 'vn')
+ * @param {string} key
+ * @param {Object<string,string|number>} [vars]
+ * @returns {string}
+ */
+export function translate(lang, key, vars) {
+  const d = STR[lang] || STR.en;
+  let s = d[key] !== undefined ? d[key] : STR.en[key];
+  if (s === undefined) s = key;
+  if (vars) for (const k in vars) s = s.split('{' + k + '}').join(String(vars[k]));
+  return s;
+}
+
 export function t(key, vars) {
   let s = dict[key] !== undefined ? dict[key] : STR.en[key];
   if (s === undefined) s = key;
